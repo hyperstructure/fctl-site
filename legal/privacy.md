@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-28
+updated: 2026-11-29
 description: What personal data fctl's maintainers collect on fctl.sh and app.fctl.sh, why, who receives it, how long it is kept, and your rights.
 ---
 
@@ -516,8 +516,10 @@ account, you can ask for early access on its sign-in page.
     it (never app.fctl.sh), if your workspace's admins let fctl find it by
     your address: its Slack user ID, name, email address and picture
     address, the Slack workspace's ID, name and address, how fctl knows it
-    and when, and the project your messages with fctl start sessions in, if
-    you choose one;
+    and when, how the sign-in you linked it from was made (with a password,
+    a passkey or Google, and for Google, the domain of the address you
+    signed in as), which what you ask in Slack is held to, and the project
+    your messages with fctl start sessions in, if you choose one;
   - when someone mentions fctl in Slack, writes to it, uses `/fctl` or its
     shortcut, or presses one of its buttons, Slack tells us. We keep the
     thread it is in (its conversation's ID and when its first message was
@@ -1081,7 +1083,9 @@ nothing goes there.
     channels: until one of its admins disconnects it or the workspace is
     deleted;
   - your Slack account: until you unlink it in Settings or delete your
-    account;
+    account, or until something signs you out everywhere (a new password,
+    a reset) or sign-in rules no longer let the sign-in you linked it from
+    in;
   - what someone asked fctl in Slack that waits, or a message from someone
     fctl doesn't know yet: an hour at most;
   - which thread reaches which session: as long as the session, and 30
