@@ -1,5 +1,5 @@
 ---
-updated: 2026-11-28
+updated: 2026-12-01
 description: What personal data fctl's maintainers collect on fctl.sh and app.fctl.sh, why, who receives it, how long it is kept, and your rights.
 ---
 
@@ -518,7 +518,13 @@ account, you can ask for early access on its sign-in page.
   IP address it enrolled from, its approximate location (city and country,
   derived from the IP address), the enrollment token it used and, while it
   waits for approval, until when. A machine that enrolls with a token you
-  made for your own sessions is registered as yours.
+  made for your own sessions is registered as yours. A host that runs
+  sessions in AWS Lambda microVMs also tells us the AWS account and region
+  they run in, their image and how it is, and each microVM's ID, state,
+  session and when it started; its microVMs' settings, which the people
+  who manage it choose, keep the ARNs of the image, the roles, the network
+  connectors and the KMS key, the bucket the image is built from and the
+  log group, with who changed them last and when.
 - **Enrollment tokens**: for each enrollment token a workspace's admins
   make, or a member makes for their own sessions, its name, a hash of it
   (never the token), its settings, whether it is for its maker's own
@@ -858,7 +864,9 @@ trust them.
 
 Your hosts are machines you control. Their sandboxes keep copies of your
 repositories, the session's work and Claude's local files, and you are
-responsible for them.
+responsible for them. A host that runs sessions in AWS Lambda microVMs
+runs them in your AWS account, which keeps a suspended microVM's memory
+and disk until it goes: AWS processes them for you, not for us.
 
 ### Pictures from other sites
 
