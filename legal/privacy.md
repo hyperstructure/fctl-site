@@ -518,13 +518,14 @@ account, you can ask for early access on its sign-in page.
   IP address it enrolled from, its approximate location (city and country,
   derived from the IP address), the enrollment token it used and, while it
   waits for approval, until when. A machine that enrolls with a token you
-  made for your own sessions is registered as yours. A host that runs
-  sessions in AWS Lambda microVMs also tells us the AWS account and region
-  they run in, their image and how it is, and each microVM's ID, state,
-  session and when it started; its microVMs' settings, which the people
-  who manage it choose, keep the ARNs of the image, the roles, the network
-  connectors and the KMS key, the bucket the image is built from and the
-  log group, with who changed them last and when.
+  made for your own sessions is registered as yours. For a host that runs
+  sessions in AWS Lambda microVMs, also the AWS account and region its
+  microVMs run in, their image and its status, and each microVM's ID,
+  state and session, and when it started and ends. Its microVMs' settings,
+  which the person who registered it or an admin chooses, keep the ARNs of
+  the image, the roles, the network connectors and the KMS key, the bucket
+  the image is built from and the log group, and who changed them last and
+  when.
 - **Enrollment tokens**: for each enrollment token a workspace's admins
   make, or a member makes for their own sessions, its name, a hash of it
   (never the token), its settings, whether it is for its maker's own
@@ -1066,7 +1067,10 @@ nothing goes there.
   stays offline longer than its enrollment token allows, or a week after
   it enrolled if nobody approves it, and with the workspace; one a member
   enrolled for their own sessions also goes when they leave the workspace
-  or delete their account.
+  or delete their account. Of a host's AWS Lambda microVMs, we keep only
+  what it reported last, which each report replaces, and its microVMs'
+  settings until they change; both go with the host, and who changed the
+  settings last goes when they delete their account.
 - **Enrollment tokens**: until 90 days after they were revoked or expired,
   once no machine they enrolled is left, and with their workspace.
 - **Service accounts**: until their workspace's admins delete them, or the
